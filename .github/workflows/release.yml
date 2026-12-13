@@ -1,5 +1,6 @@
 name: release
 # Publishes @bumpist/tokens and @bumpist/ui to npm with provenance (ADR-008).
+# Signs in with npm trusted publishing: each package names this repository and release.yml on npmjs.com.
 # Changesets on main → a "Version Packages" PR; versions on main that npm doesn't have yet → published.
 on:
   push:
@@ -17,5 +18,3 @@ jobs:
     with:
       version-script: pnpm run version-packages
       publish-script: pnpm run release
-    secrets:
-      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
