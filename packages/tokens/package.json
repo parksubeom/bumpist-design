@@ -1,6 +1,6 @@
 {
   "name": "@bumpist/tokens",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Design tokens for the Bumpist design system: 6 themes × light/dark × 2 profiles, as CSS variables and JSON.",
   "license": "MIT",
   "type": "module",
