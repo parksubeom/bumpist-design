@@ -1,5 +1,11 @@
 # @bumpist/ui
 
+## 0.1.1
+
+### Patch Changes
+
+- Tailwind CSS v4를 `peerDependencies`에 적었어요. 부품 스타일은 Tailwind v4가 만들어요. 프로젝트의 Tailwind 버전이 맞지 않으면 설치할 때 패키지 관리자가 알려 줘요.
+
 ## 0.1.0
 
 ### Minor Changes
