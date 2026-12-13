@@ -7,7 +7,10 @@
   "scripts": {
     "build": "pnpm -r --if-present build",
     "test": "pnpm -r --if-present test",
-    "check:schemas": "node scripts/check-schemas.mjs bumpist-design"
+    "check:schemas": "node scripts/check-schemas.mjs bumpist-design",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "version-packages": "changeset version && node packages/ui/scripts/sync-catalog.mjs",
+    "release": "pnpm build && changeset publish"
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.0"

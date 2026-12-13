@@ -1,0 +1,12 @@
+@import "tailwindcss";
+@import "@bumpist/tokens/tailwind.css";
+@import "@bumpist/tokens/css";
+@import "@bumpist/ui/styles.css";
+
+@source "../stories";
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: "Pretendard Variable", Pretendard, system-ui, -apple-system, sans-serif;
+}

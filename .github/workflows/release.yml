@@ -1,0 +1,21 @@
+name: release
+# Publishes @bumpist/tokens and @bumpist/ui to npm with provenance (ADR-008).
+# Changesets on main → a "Version Packages" PR; versions on main that npm doesn't have yet → published.
+on:
+  push:
+    branches: [main]
+concurrency:
+  group: release
+  cancel-in-progress: false
+permissions:
+  contents: write
+  pull-requests: write
+  id-token: write
+jobs:
+  publish:
+    uses: parksubeom/bumpist-ship/.github/workflows/publish.yml@v0
+    with:
+      version-script: pnpm run version-packages
+      publish-script: pnpm run release
+    secrets:
+      NPM_TOKEN: ${{ secrets.NPM_TOKEN }}

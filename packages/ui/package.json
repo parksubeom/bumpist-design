@@ -1,19 +1,56 @@
 {
   "name": "@bumpist/ui",
-  "version": "0.0.0",
-  "description": "React components for the Bumpist design system (phase 1).",
+  "version": "0.1.0",
+  "description": "React components for the Bumpist design system: Radix Primitives styled with Bumpist tokens through Tailwind CSS v4.",
   "license": "MIT",
   "type": "module",
-  "files": [
-    "dist"
+  "sideEffects": [
+    "*.css"
   ],
-  "peerDependencies": {
-    "react": "^19.0.0",
-    "react-dom": "^19.0.0",
-    "@bumpist/tokens": "workspace:^"
+  "files": [
+    "dist",
+    "styles.css",
+    "catalog.json"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./styles.css",
+    "./catalog.json": "./catalog.json"
   },
   "scripts": {
-    "build": "echo \"components arrive in phase 1\""
+    "build": "node scripts/clean.mjs && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@radix-ui/react-checkbox": "^1.4.4",
+    "@radix-ui/react-dialog": "^1.3.4",
+    "@radix-ui/react-select": "^2.4.4",
+    "@radix-ui/react-slot": "^1.5.3",
+    "@radix-ui/react-tabs": "^1.2.4",
+    "@radix-ui/react-toast": "^1.3.4",
+    "clsx": "^2.1.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "peerDependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "happy-dom": "^21.0.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   },
   "publishConfig": {
     "access": "public",
@@ -23,5 +60,13 @@
     "type": "git",
     "url": "https://github.com/parksubeom/bumpist-design.git",
     "directory": "packages/ui"
-  }
+  },
+  "homepage": "https://github.com/parksubeom/bumpist-design/tree/main/packages/ui",
+  "keywords": [
+    "react",
+    "design-system",
+    "radix",
+    "tailwindcss",
+    "bumpist"
+  ]
 }

@@ -1,0 +1,11 @@
+/*
+ * @bumpist/ui for Tailwind CSS v4. Import it after Tailwind and the Bumpist tokens:
+ *   @import "tailwindcss";
+ *   @import "@bumpist/tokens/tailwind.css";   (or your own theme's tailwind.css)
+ *   @import "@bumpist/ui/styles.css";
+ * Tailwind then finds the classes the components use, and `workspace:` styles
+ * apply inside any element with data-profile="workspace".
+ */
+@source "./dist";
+
+@custom-variant workspace (&:where([data-profile="workspace"], [data-profile="workspace"] *));

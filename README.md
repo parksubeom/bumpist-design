@@ -1,7 +1,8 @@
 <h1 align="center"><img src="./assets/banner.svg" alt="bumpist-design" width="100%"></h1>
 
 <p align="center">
-  <img alt="상태: v0" src="https://img.shields.io/badge/status-v0-4F46E5?style=flat-square">
+  <img alt="상태: v0.1" src="https://img.shields.io/badge/status-v0.1-4F46E5?style=flat-square">
+  <img alt="npm: @bumpist/ui" src="https://img.shields.io/npm/v/@bumpist/ui?style=flat-square&label=%40bumpist%2Fui&color=4F46E5">
   <img alt="React 디자인 시스템" src="https://img.shields.io/badge/React-design%20system-4F46E5?style=flat-square">
   <img alt="라이선스: MIT" src="https://img.shields.io/badge/license-MIT-555555?style=flat-square">
 </p>
@@ -13,7 +14,7 @@
 브랜드 색 다섯 개만 넣으면, 나머지 디자인 값은 알아서 맞춰지는 디자인 시스템이에요.
 
 > [!NOTE]
-> 지금은 v0이에요. paper 테마를 CSS 변수와 Tailwind 설정으로 만들 수 있고, 만들 때 대비와 원칙을 검사해요. 실제 부품과 Storybook은 v0.1부터, npm 설치는 v1.0부터 돼요.
+> 지금은 v0.1이에요. paper 테마 하나와 부품 16개를 npm으로 설치해서 쓸 수 있어요. 테마를 만들 때 대비와 원칙을 검사하고, 부품은 Storybook에서 상태별로 볼 수 있어요.
 
 ## 왜 필요한가요
 
@@ -25,7 +26,22 @@ bumpist-design은 디자인 값을 한 곳에서 내보내요. 서비스마다 �
 
 ## 써 보기
 
-지금은 paper 테마로 디자인 값을 만들어 볼 수 있어요.
+React 19와 Tailwind CSS v4를 쓰는 앱이라면 바로 설치해요.
+
+```bash
+pnpm add @bumpist/ui @bumpist/tokens
+```
+
+```css
+@import "tailwindcss";
+@import "@bumpist/tokens/tailwind.css";
+@import "@bumpist/tokens/css";
+@import "@bumpist/ui/styles.css";
+```
+
+`<html data-theme="paper">`을 적으면 `Button`, `Field`, `Dialog` 같은 부품을 그대로 쓸 수 있어요. 부품 목록과 쓰는 법은 [packages/ui](./packages/ui/README.md)에 있어요.
+
+디자인 값이 어떻게 만들어지는지 직접 보고 싶다면 저장소를 받아서 만들어 봐요.
 
 ```bash
 git clone https://github.com/parksubeom/bumpist-design.git
@@ -34,7 +50,7 @@ pnpm install
 pnpm build
 ```
 
-`✓ paper: 22 contrast pairs pass`가 보이면 통과예요. `packages/tokens/dist/`에 `tokens.css`, `tailwind.css`, `tokens.json`이 생겨요.
+`✓ paper: 22 contrast pairs pass`가 보이면 통과예요. `packages/tokens/dist/`에 `tokens.css`, `tailwind.css`, `tokens.json`이 생겨요. `pnpm --filter @bumpist/storybook dev`로 부품을 상태별로 볼 수 있어요.
 
 > [!TIP]
 > `packages/tokens/src/themes/paper.tokens.json`에서 라이트 배경색(`bg`)을 `#FFFFFF`로 바꾸고 다시 만들어 보세요. `paper light: UI-003 bg is pure white`로 멈추고 아무 파일도 만들지 않아요. 원칙이 실제로 동작하는 걸 볼 수 있어요.
@@ -134,17 +150,17 @@ flowchart LR
 
 - 화면 부품은 React용이에요. Vue나 Svelte라면 디자인 값(CSS 변수)만 가져다 쓸 수 있어요.
 - 순백 배경이나 테두리 중심의 디자인이 꼭 필요하다면, 이 디자인 시스템과 계속 부딪혀요.
-- 지금 당장 npm으로 설치해서 쓸 수는 없어요. 정식 배포는 v1.0이에요.
+- 테마는 아직 paper 하나예요. 나머지 테마는 v0.5부터 들어와요.
 
 <details>
 <summary>버전별로 들어오는 것</summary>
 
 | 시점 | 들어오는 것 |
 | --- | --- |
-| **지금 (v0)** | 테마 형식(C1)과 부품 목록 형식(C2) 정의, paper 테마를 CSS 변수·Tailwind 설정·JSON으로 만들기(Style Dictionary), 만들 때 대비 검사와 순백·순흑·모서리·상태색 원칙 검사 |
-| v0.1 (2주차부터 6주차) | 부품 10개, Storybook |
+| v0 | 테마 형식(C1)과 부품 목록 형식(C2) 정의, paper 테마를 CSS 변수·Tailwind 설정·JSON으로 만들기(Style Dictionary), 만들 때 대비 검사와 순백·순흑·모서리·상태색 원칙 검사 |
+| **지금 (v0.1)** | 부품 16개(`@bumpist/ui`)와 부품 목록(catalog.json), Storybook, npm 공개 배포(`@bumpist/tokens`, `@bumpist/ui`, provenance 포함) |
 | v0.5 (7주차부터 12주차) | 테마 3종 × 프로필 2종, 부품 22개, 화면 블록 6개 |
-| v1.0 (13주차부터 16주차) | npm 공개 배포(`@bumpist/tokens`, `@bumpist/ui`), Storybook 사이트 |
+| v1.0 (13주차부터 16주차) | Storybook 사이트 |
 | v1.1 (17주차부터 22주차) | 나머지 테마 3종, 부품 13개, 블록 5개, 서비스별 브랜드 표현 |
 
 </details>
