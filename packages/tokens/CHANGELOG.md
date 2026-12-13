@@ -1,5 +1,11 @@
 # @bumpist/tokens
 
+## 0.1.1
+
+### Patch Changes
+
+- npm 페이지에 키워드와 이 패키지 README로 가는 홈페이지 링크를 달았어요. 가져올 수 없던 `src/*.tokens.json`은 더 이상 패키지에 넣지 않아요. 쓸 수 있는 경로(`./css`, `./tailwind.css`, `./tokens.json`)는 그대로예요.
+
 ## 0.1.0
 
 ### Minor Changes
