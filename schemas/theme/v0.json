@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://parksubeom.github.io/bumpist-design/schemas/theme/v0.json",
   "title": "Bumpist theme (C1)",
-  "description": "One theme of a Bumpist-compatible design system. Five brand inputs plus font, radius and motion; sys tokens per mode; spacing/layout per profile. Values follow the W3C Design Tokens Community Group format ($value/$type).",
+  "description": "One theme of a Bumpist-compatible design system. Five brand inputs plus font, radius and motion; an optional reference to the real design system it was taken from; sys tokens per mode; spacing/layout per profile. Values follow the W3C Design Tokens Community Group format ($value/$type).",
   "type": "object",
   "required": [
     "$schema",
@@ -29,6 +29,35 @@
         "stable",
         "deprecated"
       ]
+    },
+    "reference": {
+      "type": "object",
+      "description": "The real company's design system this theme was taken from. With a reference, UI-005 lets the radii follow it.",
+      "required": [
+        "archive",
+        "id",
+        "commit"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "archive": {
+          "enum": [
+            "oh-my-design",
+            "awesome-design-md"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{7,40}$"
+        },
+        "url": {
+          "type": "string"
+        }
+      }
     },
     "inputs": {
       "type": "object",
@@ -57,11 +86,16 @@
           "$ref": "#/$defs/hex"
         },
         "radius": {
-          "enum": [
-            12,
-            16
-          ],
-          "description": "UI-005"
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "description": "UI-005: control radius. 12 or 16 unless the theme has a reference."
+        },
+        "radiusContainer": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32,
+          "description": "UI-005: card and dialog radius. Only with a reference; otherwise 16."
         },
         "fontHeading": {
           "type": "string"
@@ -232,5 +266,31 @@
         }
       }
     }
-  }
+  },
+  "allOf": [
+    {
+      "if": {
+        "not": {
+          "required": [
+            "reference"
+          ]
+        }
+      },
+      "then": {
+        "properties": {
+          "inputs": {
+            "properties": {
+              "radius": {
+                "enum": [
+                  12,
+                  16
+                ]
+              },
+              "radiusContainer": false
+            }
+          }
+        }
+      }
+    }
+  ]
 }
