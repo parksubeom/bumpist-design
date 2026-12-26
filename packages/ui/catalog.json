@@ -2,7 +2,7 @@
   "$schema": "https://parksubeom.github.io/bumpist-design/schemas/catalog/v0.json",
   "system": {
     "name": "bumpist-design",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "themes": [
       "paper"
     ],

@@ -1,12 +1,11 @@
 {
   "name": "@bumpist/tokens",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Design tokens for the Bumpist design system as CSS variables, a Tailwind CSS v4 theme and JSON. Includes the paper theme in light and dark, with consumer and workspace profiles.",
   "license": "MIT",
   "type": "module",
   "files": [
-    "dist",
-    "src"
+    "dist"
   ],
   "exports": {
     "./css": "./dist/tokens.css",
@@ -28,5 +27,14 @@
     "type": "git",
     "url": "https://github.com/parksubeom/bumpist-design.git",
     "directory": "packages/tokens"
-  }
+  },
+  "homepage": "https://github.com/parksubeom/bumpist-design/tree/main/packages/tokens",
+  "keywords": [
+    "design-tokens",
+    "design-system",
+    "tailwindcss",
+    "css-variables",
+    "theme",
+    "bumpist"
+  ]
 }

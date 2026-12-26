@@ -75,6 +75,9 @@ importers:
       tailwind-merge:
         specifier: ^3.7.3
         version: 3.7.3
+      tailwindcss:
+        specifier: ^4.0.0
+        version: 4.3.5
     devDependencies:
       '@testing-library/jest-dom':
         specifier: ^8.0.0
