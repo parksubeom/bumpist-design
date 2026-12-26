@@ -39,6 +39,41 @@ test("a radius of 8px stops the build (UI-005)", async () => {
   assert.ok(r.errors.some((e) => e.includes("UI-005 radius-control is 8px")), r.errors.join("\n"));
 });
 
+test("a theme taken from a real design system keeps its own radii (UI-005)", async () => {
+  const t = paper();
+  t.reference = { archive: "oh-my-design", id: "linear.app", commit: "52afddb" };
+  t.inputs.radius = 6;
+  t.inputs.radiusContainer = 8;
+  const g = gate(t, ref);
+  assert.deepEqual(g.errors, []);
+  assert.deepEqual(g.radius, { control: "6px", container: "8px" });
+  const r = await buildWith(t);
+  assert.equal(r.ok, true, r.errors.join("\n"));
+  assert.equal(r.wrote, true);
+});
+
+test("a reference theme without radiusContainer uses its control radius for cards", () => {
+  const t = paper();
+  t.reference = { archive: "oh-my-design", id: "stripe", commit: "52afddb" };
+  t.inputs.radius = 4;
+  assert.deepEqual(gate(t, ref).radius, { control: "4px", container: "4px" });
+});
+
+test("a reference theme still stops the build outside 0~32px (UI-005)", async () => {
+  const t = paper();
+  t.reference = { archive: "oh-my-design", id: "linear.app", commit: "52afddb" };
+  t.inputs.radius = 40;
+  const r = await buildWith(t);
+  assert.equal(r.ok, false);
+  assert.ok(r.errors.some((e) => e.includes("UI-005 radius-control is 40px")), r.errors.join("\n"));
+});
+
+test("radiusContainer without a reference stops the build (UI-005)", () => {
+  const t = paper();
+  t.inputs.radiusContainer = 8;
+  assert.ok(gate(t, ref).errors.some((e) => e.includes("radiusContainer needs a reference")));
+});
+
 test("a low-contrast pair stops the build and names the pair", async () => {
   const t = paper();
   t.modes.light.sys.color["text-muted"].$value = "#94A3B8";

@@ -1,5 +1,5 @@
 // Resolves a C1 theme into every value the build writes, and runs the build gate:
-// WCAG contrast pairs, UI-003 (no pure white/black), UI-005 (radius 12/16), UI-010 (status color sources).
+// WCAG contrast pairs, UI-003 (no pure white/black), UI-005 (radius 12/16, or the reference's own radii), UI-010 (status color sources).
 import { contrast, hexToOklch, hueDistance, lightnessForContrast, luminance, oklchToHex } from "./color.mjs";
 
 export const MODES = ["light", "dark"];
@@ -29,6 +29,7 @@ const HUE_TOLERANCE = 2; // degrees; gamut mapping can nudge the hue slightly
 
 const REQUIRED = ["bg", "surface", "surface-raised", "text", "text-muted", "primary", "primary-fg", "accent", "accent-fg", "focus-ring", "input"];
 const RADII = [12, 16];
+const REFERENCE_RADIUS = [0, 32]; // a theme taken from a real design system keeps its radii within this range
 
 const px = (v) => Number.parseFloat(String(v));
 
@@ -65,7 +66,8 @@ export function resolveTheme(theme, ref) {
     shadow[mode] = ref.ref.shadow.overlay[mode].$value;
   }
 
-  const radius = { control: `${theme.inputs?.radius}px`, container: ref.ref.radius["2xl"].$value };
+  const container = theme.reference ? `${theme.inputs?.radiusContainer ?? theme.inputs?.radius}px` : ref.ref.radius["2xl"].$value;
+  const radius = { control: `${theme.inputs?.radius}px`, container };
   const space = Object.fromEntries(
     PROFILES.map((p) => [p, { stack: theme.profiles?.[p]?.gap, section: theme.profiles?.[p]?.section }]),
   );
@@ -109,9 +111,18 @@ export function gate(theme, ref) {
     }
   }
 
-  // UI-005: radius 12 or 16 only
-  if (!RADII.includes(theme.inputs?.radius)) fail(`: UI-005 inputs.radius is ${theme.inputs?.radius}, must be 12 or 16`);
-  for (const [k, v] of Object.entries(radius)) if (!RADII.includes(px(v))) fail(`: UI-005 radius-${k} is ${v}, must be 12px or 16px`);
+  // UI-005: radius 12 or 16 only, unless the theme names the real design system it was taken from
+  if (theme.reference) {
+    const [min, max] = REFERENCE_RADIUS;
+    for (const [k, v] of Object.entries(radius)) {
+      const n = px(v);
+      if (!Number.isInteger(n) || n < min || n > max) fail(`: UI-005 radius-${k} is ${v}, must be a whole number from ${min}px to ${max}px (reference ${theme.reference.id})`);
+    }
+  } else {
+    if (theme.inputs?.radiusContainer !== undefined) fail(": UI-005 inputs.radiusContainer needs a reference; without one cards are 16px");
+    if (!RADII.includes(theme.inputs?.radius)) fail(`: UI-005 inputs.radius is ${theme.inputs?.radius}, must be 12 or 16`);
+    for (const [k, v] of Object.entries(radius)) if (!RADII.includes(px(v))) fail(`: UI-005 radius-${k} is ${v}, must be 12px or 16px`);
+  }
 
   return { ...resolved, contrast: results, errors };
 }
